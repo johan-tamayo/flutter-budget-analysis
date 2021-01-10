@@ -5,19 +5,19 @@ import 'package:fl_chart/fl_chart.dart';
 
 import 'package:daily_spending/models/transaction.dart';
 
-class WeeklyStats extends StatefulWidget {
+class WeaklyStats extends StatefulWidget {
   final List<Transaction> rescentTransactions;
 
-  WeeklyStats({
+  WeaklyStats({
     Key key,
     this.rescentTransactions,
   }) : super(key: key);
 
   @override
-  _WeeklyStatsState createState() => _WeeklyStatsState();
+  _WeaklyStatsState createState() => _WeaklyStatsState();
 }
 
-class _WeeklyStatsState extends State<WeeklyStats> {
+class _WeaklyStatsState extends State<WeaklyStats> {
   // final List<double> weeklyData = [5.0, 6.5, 5.0, 7.5, 9.0, 11.5, 6.5];
 
   int touchedIndex;
@@ -40,8 +40,9 @@ class _WeeklyStatsState extends State<WeeklyStats> {
       print(totalSum);*/
 
       return {
-        'day': DateFormat.EEEE() .format(weekDay), //.substring(0, 1),
+        'date': DateFormat.d().format(weekDay), //.substring(0, 1),
         'amount': totalSum.toDouble(),
+        'day': DateFormat.EEEE().format(weekDay),
       };
     }).reversed.toList();
   }
@@ -54,7 +55,7 @@ class _WeeklyStatsState extends State<WeeklyStats> {
           height: 350,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18.0),
-            color: Theme.of(context).primaryColorDark,//Color(0xff81e5cd),
+            color: Theme.of(context).primaryColorDark, //Color(0xff81e5cd),
           ),
           margin: EdgeInsets.all(10.0),
           padding: const EdgeInsets.all(16),
@@ -65,7 +66,8 @@ class _WeeklyStatsState extends State<WeeklyStats> {
               Text(
                 'Analysis',
                 style: TextStyle(
-                    color: Theme.of(context).primaryColorLight,//Color(0xff0f4a3c),
+                    color: Theme.of(context)
+                        .primaryColorLight, //Color(0xff0f4a3c),
                     fontSize: 24,
                     fontWeight: FontWeight.bold),
               ),
@@ -75,7 +77,8 @@ class _WeeklyStatsState extends State<WeeklyStats> {
               Text(
                 'Last Seven Days',
                 style: TextStyle(
-                    color: Theme.of(context).primaryColorLight,//const Color(0xff379982),
+                    color: Theme.of(context)
+                        .primaryColorLight, //const Color(0xff379982),
                     fontSize: 18,
                     fontWeight: FontWeight.bold),
               ),
@@ -112,7 +115,9 @@ class _WeeklyStatsState extends State<WeeklyStats> {
           backDrawRodData: BackgroundBarChartRodData(
             show: true,
             y: 20,
-            colors: [Theme.of(context).primaryColorLight],//[Color(0xff72d8bf)],
+            colors: [
+              Theme.of(context).primaryColorLight
+            ], //[Color(0xff72d8bf)],
           ),
         ),
       ],
@@ -122,8 +127,8 @@ class _WeeklyStatsState extends State<WeeklyStats> {
   List<BarChartGroupData> _buildAllBars() {
     return List.generate(
       groupedTransactionValues.length,
-      (index) =>
-          _buildBar(index, groupedTransactionValues[index]['amount'], isTouched: index == touchedIndex),
+      (index) => _buildBar(index, groupedTransactionValues[index]['amount'],
+          isTouched: index == touchedIndex),
     );
   }
 
@@ -152,19 +157,26 @@ class _WeeklyStatsState extends State<WeeklyStats> {
         getTitles: (double value) {
           switch (value.toInt()) {
             case 0:
-              return groupedTransactionValues[0]['day'].toString().substring(0,3);
+              return groupedTransactionValues[0]['date']
+                  .toString();//.substring(0,3);
             case 1:
-              return groupedTransactionValues[1]['day'].toString().substring(0,3);
+              return groupedTransactionValues[1]['date']
+                  .toString();//.substring(0, 3);
             case 2:
-              return groupedTransactionValues[2]['day'].toString().substring(0,3);
+              return groupedTransactionValues[2]['date']
+                  .toString();//.substring(0, 3);
             case 3:
-              return groupedTransactionValues[3]['day'].toString().substring(0,3);
+              return groupedTransactionValues[3]['date']
+                  .toString();//.substring(0, 3);
             case 4:
-              return groupedTransactionValues[4]['day'].toString().substring(0,3);
+              return groupedTransactionValues[4]['date']
+                  .toString();//.substring(0, 3);
             case 5:
-              return groupedTransactionValues[5]['day'].toString().substring(0,3);
+              return groupedTransactionValues[5]['date']
+                  .toString();//.substring(0, 3);
             case 6:
-              return groupedTransactionValues[6]['day'].toString().substring(0,3);
+              return groupedTransactionValues[6]['date']
+                  .toString();//.substring(0, 3);
             default:
               return '';
           }
